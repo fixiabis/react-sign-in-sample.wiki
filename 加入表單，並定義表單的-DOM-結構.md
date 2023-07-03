@@ -163,3 +163,55 @@ export function SignInForm() {
   );
 }
 ```
+
+等等，還有其他狀態的顯示：
+
+<img width="682" alt="image" src="https://github.com/fixiabis/react-sign-in-sample/assets/22314182/fe57c8b8-7992-440d-ba27-693e18d13a22">
+
+信箱有錯誤狀態，會有一個彈出式的顯示區塊，按鈕則有 disabled 和 active 之分，這裡我們將 disabled 視為預設的按鈕樣式，考慮 active 的情況：
+
+```tsx
+export function SignInForm() {
+  return (
+    <form className="sign-in-form">
+      <div className="sign-in-form--title">Welcome Back</div>
+      <div className="sign-in-form--social-buttons">
+        <button className="sign-in-form--social-button -facebook" type="button"></button>
+        <button className="sign-in-form--social-button -twitter" type="button"></button>
+        <button className="sign-in-form--social-button -google" type="button"></button>
+      </div>
+      <div className="sign-in-form--input -email -wrapper">
+        <input className="sign-in-form--input -email" type="email" placeholder="Email" />
+        <div className="sign-in-form--input-popover">
+          <strong>Email not recognized.</strong>
+          <br />
+          Do you need to create an account?{" "}
+          <a className="sign-in-form--link" href="#">
+            Click here
+          </a>
+        </div>
+      </div>
+      <div className="sign-in-form--input -password -wrapper">
+        <input className="sign-in-form--input -password" type="password" placeholder="Password" />
+        <div className="sign-in-form--password-visibility-toggle"></div>
+      </div>
+      <button className="sign-in-form--button -active" type="submit">
+        Sign In
+      </button>
+      <div className="sign-in-form--hints">
+        <div className="sign-in-form--hint -create-account">
+          New here?{" "}
+          <a className="sign-in-form--link" href="#">
+            Create account
+          </a>
+        </div>
+        <div className="sign-in-form--hint -forget-password">
+          <a className="sign-in-form--link" href="#">
+            Forgot your password?
+          </a>
+        </div>
+      </div>
+    </form>
+  );
+}
+```
