@@ -18,9 +18,7 @@ function App() {
 import "./sign-in-form.scss";
 
 export function SignInForm() {
-  return (
-    <form className="sign-in-form"></form>;
-  );
+  return <form className="sign-in-form"></form>;
 }
 ```
 
@@ -35,7 +33,7 @@ export function SignInForm() {
   return (
     <form className="sign-in-form">
       <div className="sign-in-form--title">Welcome Back</div>
-    </form>;
+    </form>
   );
 }
 ```
